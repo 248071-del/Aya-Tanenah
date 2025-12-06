@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aya Tanenah | Business Technology Specialist</title>
+    <style>
+        /* --- CSS Variables & Theme --- */
+        :root {
+            /* Light Mode */
+            --background: hsl(210, 20%, 98%);
+            --foreground: hsl(220, 20%, 10%);
+            --card: hsl(0, 0%, 100%);
+            --card-foreground: hsl(220, 20%, 10%);
+            --primary: hsl(220, 80%, 50%);
+            --primary-foreground: hsl(0, 0%, 100%);
+            --secondary: hsl(210, 20%, 90%);
+            --secondary-foreground: hsl(220, 20%, 10%);
+            --muted: hsl(210, 10%, 95%);
+            --muted-foreground: hsl(220, 10%, 45%);
+            --accent: hsl(180, 70%, 45%);
+            --accent-foreground: hsl(0, 0%, 100%);
+            --border: hsl(220, 10%, 90%);
+            --input: hsl(220, 10%, 90%);
+            --radius: 0.5rem;
+            
+            --font-sans: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            --font-display: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        .dark {
+            /* Dark Mode */
+            --background: hsl(222, 47%, 11%);
+            --foreground: hsl(210, 20%, 98%);
+            --card: hsl(220, 40%, 13%);
+            --card-foreground: hsl(210, 20%, 98%);
+            --primary: hsl(217, 91%, 60%);
+            --primary-foreground: hsl(222, 47%, 11%);
+            --secondary: hsl(217, 32%, 17%);
+            --secondary-foreground: hsl(210, 20%, 98%);
+            --muted: hsl(217, 32%, 17%);
+            --muted-foreground: hsl(215, 20%, 65%);
+            --accent: hsl(180, 70%, 50%);
+            --accent-foreground: hsl(222, 47%, 11%);
+            --border: hsl(217, 32%, 20%);
+            --input: hsl(217, 32%, 20%);
+        }
+
+        /* --- Reset & Base --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            border-color: var(--border);
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+            transition: background-color 0.3s, color 0.3s;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-display);
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* --- Utilities --- */
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section {
+            padding: 6rem 0;
+        }
+
+        .text-center { text-align: center; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mb-12 { margin-bottom: 3rem; }
+        
+        .text-primary { color: var(--primary); }
+        .text-muted { color: var(--muted-foreground); }
+        .text-gradient {
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius);
+            font-weight: 500;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--primary-foreground);
+        }
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--border);
+            color: var(--foreground);
+        }
+        .btn-outline:hover {
+            background-color: var(--muted);
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.3s;
+        }
+        
+        .navbar.scrolled {
+            background-color: rgba(var(--background), 0.8);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px); /* Safari support */
+            border-bottom: 1px solid var(--border);
+            /* Fallback for browsers that don't support backdrop-filter */
+            background-color: var(--background); 
+            opacity: 0.95;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--muted-foreground);
+            transition: color 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+
+        .theme-toggle {
+            background: none;
+            border: none;
+            color: var(--foreground);
+            padding: 0.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .theme-toggle:hover {
+            background-color: var(--muted);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--foreground);
+        }
+
+        /* --- Hero --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            overflow: hidden;
+        }
+
+        .hero-bg-img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -2;
+            opacity: 0.2; /* Darkened for readability */
+        }
+        
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(var(--background), 0.9), rgba(var(--background), 0.5), var(--background));
+            z-index: -1;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-text p {
+            font-size: 1.25rem;
+            color: var(--muted-foreground);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .hero-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: -10px; right: -10px;
+            width: 100px; height: 100px;
+            background: var(--primary);
+            filter: blur(60px);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        /* --- About --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .profile-img-container {
+            width: 100%;
+            aspect-ratio: 4/5;
+            border-radius: 1rem;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+        
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .info-card {
+            background: var(--card);
+            padding: 1rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        /* --- Skills --- */
+        .skills-grid {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .skill-item {
+            width: 100%;
+        }
+
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .progress-bar {
+            height: 12px;
+            background-color: var(--muted);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 6px;
+            width: 0;
+            transition: width 1.5s ease-out;
+        }
+
+        /* --- Projects --- */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .project-img-container {
+            height: 200px;
+            background-color: var(--muted);
+            overflow: hidden;
+        }
+        
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .project-card:hover .project-img {
+            transform: scale(1.05);
+        }
+
+        .project-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            background-color: var(--muted);
+            border-radius: 1rem;
+            color: var(--muted-foreground);
+        }
+
+        /* --- Contact --- */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--card);
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-input, .form-textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background-color: var(--background);
+            color: var(--foreground);
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+
+        .form-input:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            ring: 2px solid rgba(59, 130, 246, 0.2);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--card);
+            border-top: 1px solid var(--border);
+            padding: 3rem 0;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .social-icon {
+            width: 40px; height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .social-icon:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 768px) {
+            .hero-content, .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+            
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-card { display: none; }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--card);
+                flex-direction: column;
+                padding: 1rem;
+                border-bottom: 1px solid var(--border);
+            }
+            
+            .nav-links.open { display: flex; }
+            .mobile-menu-btn { display: block; }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+            
+            .profile-img-placeholder {
+                max-width: 300px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body class="dark"> <!-- Default to Dark Mode -->
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="container nav-content">
+            <a href="#" class="logo">AYA<span style="color: var(--accent)">.</span></a>
+            
+            <button class="mobile-menu-btn" id="menuBtn">☰</button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#hero" class="nav-link active">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#projects" class="nav-link">Projects</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li>
+                    <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+                        <span id="themeIcon">☀</span>
+                    </button>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <img src="hero-bg.png" alt="Abstract Background" class="hero-bg-img">
+        <div class="hero-overlay"></div>
+        
+        <div class="container hero-content">
+            <div class="hero-text">
+                <div style="display: inline-block; padding: 4px 12px; background: rgba(var(--accent), 0.1); color: var(--accent); border-radius: 20px; font-size: 0.875rem; margin-bottom: 1.5rem; border: 1px solid var(--accent);">
+                    Available for Opportunities
+                </div>
+                <h1>Hi, I'm <br><span class="text-gradient">Aya Tanenah</span></h1>
+                <p>Business Technology Specialist bridging the gap between digital innovation and strategic growth.</p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; md:justify-content: start;">
+                    <a href="#contact" class="btn btn-primary">Get in Touch</a>
+                    <a href="#" class="btn btn-outline">Download CV</a>
+                </div>
+            </div>
+            
+            <div class="hero-card">
+                <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 50%; margin: 0 auto 1.5rem; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; font-weight: bold; color: white;">AT</div>
+                <h3>Aya Tanenah</h3>
+                <p class="text-muted" style="margin-bottom: 2rem;">Business Tech Student</p>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1rem; border-top: 1px solid var(--border); padding-top: 1.5rem;">
+                    <div>
+                        <div style="font-size: 1.25rem; font-weight: bold; color: var(--primary);">80%</div>
+                        <div style="font-size: 0.75rem; color: var(--muted-foreground);">Web Design</div>
+                    </div>
+                    <div style="border-left: 1px solid var(--border); border-right: 1px solid var(--border);">
+                        <div style="font-size: 1.25rem; font-weight: bold; color: var(--primary);">3+</div>
+                        <div style="font-size: 0.75rem; color: var(--muted-foreground);">Projects</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 1.25rem; font-weight: bold; color: var(--primary);">2025</div>
+                        <div style="font-size: 0.75rem; color: var(--muted-foreground);">Grad Year</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section" style="background-color: var(--muted); opacity: 0.5;">
+        <div class="container">
+            <div class="text-center mb-12">
+                <h2>About Me</h2>
+                <div style="height: 4px; width: 60px; background: var(--primary); margin: 0 auto; border-radius: 2px;"></div>
+            </div>
+            
+            <div class="about-grid">
+                <div class="profile-img-container">
+                    <img src="profile.jpg" alt="Aya Tanenah Profile" class="profile-img">
+                </div>
+                
+                <div>
+                    <h3>Business Technology Specialist & Digital Creative</h3>
+                    <p class="text-muted" style="margin-bottom: 1.5rem;">
+                        I am Aya, a university student specializing in Business Technology with a passion for bridging the gap between technical innovation and business strategy. My focus lies in digital marketing, web design, and data-driven decision making.
+                    </p>
+                    <p class="text-muted">
+                        I combine analytical thinking with creative problem-solving to build efficient, user-centric digital solutions. I am constantly learning new technologies to stay ahead in the rapidly evolving tech landscape.
+                    </p>
+                    
+                    <div class="info-cards">
+                        <div class="info-card">
+                            <div style="font-size: 0.875rem; color: var(--muted-foreground);">Education</div>
+                            <div style="font-weight: 500;">Business Technology</div>
+                        </div>
+                        <div class="info-card">
+                            <div style="font-size: 0.875rem; color: var(--muted-foreground);">Location</div>
+                            <div style="font-weight: 500;">Remote / Hybrid</div>
+                        </div>
+                        <div class="info-card">
+                            <div style="font-size: 0.875rem; color: var(--muted-foreground);">Email</div>
+                            <div style="font-weight: 500; font-size: 0.9rem;">tanenahaya585@gmail.com</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+        <div class="container">
+            <div class="text-center mb-12">
+                <h2>My Skills</h2>
+                <p class="text-muted">Technical and professional proficiencies</p>
+            </div>
+            
+            <div class="skills-grid">
+                <!-- Skill 1 -->
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span>Web Design & Proficiency</span>
+                        <span>80%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="80%"></div>
+                    </div>
+                </div>
+                
+                <!-- Skill 2 -->
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span>Business Analysis</span>
+                        <span>85%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="85%"></div>
+                    </div>
+                </div>
+                
+                <!-- Skill 3 -->
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span>Digital Marketing</span>
+                        <span>75%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="75%"></div>
+                    </div>
+                </div>
+                
+                <!-- Skill 4 -->
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span>Project Management</span>
+                        <span>90%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="90%"></div>
+                    </div>
+                </div>
+                
+                <!-- Skill 5 -->
+                <div class="skill-item">
+                    <div class="skill-header">
+                        <span>Data Visualization</span>
+                        <span>70%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" data-width="70%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section" style="background-color: var(--muted); opacity: 0.5;">
+        <div class="container">
+            <div class="text-center mb-12">
+                <h2>Featured Projects</h2>
+                <p class="text-muted">A selection of my recent work</p>
+            </div>
+            
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <div class="project-img-container">
+                        <img src="project1.jpg" alt="Data Analytics" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <h3>E-Commerce Strategy</h3>
+                        <div class="project-tags">
+                            <span class="tag">Analytics</span>
+                            <span class="tag">Marketing</span>
+                            <span class="tag">Strategy</span>
+                        </div>
+                        <p class="text-muted" style="flex-grow: 1; font-size: 0.95rem;">Optimized marketing spend and customer acquisition strategy for a retail client using data analysis.</p>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 1.5rem;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <div class="project-img-container">
+                        <img src="project2.jpg" alt="Fintech Analysis" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <h3>Tech Market Analysis</h3>
+                        <div class="project-tags">
+                            <span class="tag">Research</span>
+                            <span class="tag">Fintech</span>
+                            <span class="tag">Report</span>
+                        </div>
+                        <p class="text-muted" style="flex-grow: 1; font-size: 0.95rem;">Comprehensive research report on emerging fintech trends in the MENA region.</p>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 1.5rem;">View Details</button>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <div class="project-img-container">
+                        <img src="project3.jpg" alt="Branding Design" class="project-img">
+                    </div>
+                    <div class="project-content">
+                        <h3>Digital Branding</h3>
+                        <div class="project-tags">
+                            <span class="tag">Branding</span>
+                            <span class="tag">Design</span>
+                            <span class="tag">Social Media</span>
+                        </div>
+                        <p class="text-muted" style="flex-grow: 1; font-size: 0.95rem;">Complete rebrand for a local startup including web presence and social media strategy.</p>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 1.5rem;">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="text-center mb-12">
+                <h2>Get In Touch</h2>
+                <p class="text-muted">Have a project in mind or want to collaborate? Feel free to reach out.</p>
+            </div>
+            
+            <form class="contact-form" id="contactForm">
+                <div class="form-group">
+                    <label for="name" class="form-label">Name</label>
+                    <input type="text" id="name" class="form-input" placeholder="Your Name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" class="form-input" placeholder="your.email@example.com" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message" class="form-label">Message</label>
+                    <textarea id="message" class="form-textarea" rows="5" placeholder="How can I help you?" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div style="text-align: left;">
+                <div class="logo">AYA.</div>
+                <p class="text-muted" style="font-size: 0.875rem; margin-top: 0.5rem;">© 2025 Aya Raid Tanenah. All rights reserved.</p>
+            </div>
+            
+            <div class="social-icons">
+                <a href="#" class="social-icon" title="LinkedIn">in</a>
+                <a href="#" class="social-icon" title="GitHub">gh</a>
+                <a href="#" class="social-icon" title="Twitter">tw</a>
+                <a href="mailto:tanenahaya585@gmail.com" class="social-icon" title="Email">@</a>
+            </div>
+        </div>
+        <div class="text-center" style="margin-top: 2rem;">
+            <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" style="background: none; border: none; text-decoration: underline; color: var(--muted-foreground);">Back to Top</button>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Theme Toggle
+            const themeToggle = document.getElementById('themeToggle');
+            const themeIcon = document.getElementById('themeIcon');
+            const body = document.body;
+            
+            themeToggle.addEventListener('click', () => {
+                body.classList.toggle('dark');
+                themeIcon.textContent = body.classList.contains('dark') ? '☀' : '☾';
+            });
+
+            // Mobile Menu
+            const menuBtn = document.getElementById('menuBtn');
+            const navLinks = document.getElementById('navLinks');
+            
+            menuBtn.addEventListener('click', () => {
+                navLinks.classList.toggle('open');
+                menuBtn.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+            });
+
+            // Close mobile menu on link click
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('open');
+                    menuBtn.textContent = '☰';
+                });
+            });
+
+            // Navbar Scroll Effect
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Scroll Spy (Highlight active nav item)
+            const sections = document.querySelectorAll('section');
+            const navItems = document.querySelectorAll('.nav-link');
+            
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= (sectionTop - 150)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navItems.forEach(li => {
+                    li.classList.remove('active');
+                    if (li.getAttribute('href').includes(current)) {
+                        li.classList.add('active');
+                    }
+                });
+            });
+
+            // Animate Skill Bars on Scroll
+            const skillsSection = document.getElementById('skills');
+            const progressFills = document.querySelectorAll('.progress-fill');
+            let animated = false;
+            
+            const animateSkills = () => {
+                const sectionPos = skillsSection.getBoundingClientRect().top;
+                const screenPos = window.innerHeight;
+                
+                if (sectionPos < screenPos && !animated) {
+                    progressFills.forEach(fill => {
+                        fill.style.width = fill.getAttribute('data-width');
+                    });
+                    animated = true;
+                }
+            };
+            
+            window.addEventListener('scroll', animateSkills);
+
+            // Form Validation & Mock Submit
+            const form = document.getElementById('contactForm');
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+                
+                if(name && email && message) {
+                    const btn = form.querySelector('button[type="submit"]');
+                    const originalText = btn.textContent;
+                    
+                    btn.textContent = 'Sending...';
+                    btn.disabled = true;
+                    
+                    setTimeout(() => {
+                        window.location.href = `mailto:tanenahaya585@gmail.com?subject=Contact from ${name}&body=${message}`;
+                        alert('Message sent! Opening your email client.');
+                        form.reset();
+                        btn.textContent = originalText;
+                        btn.disabled = false;
+                    }, 1500);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
